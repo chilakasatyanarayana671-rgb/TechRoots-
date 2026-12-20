@@ -16,6 +16,7 @@
     "@file-viewer/renderer-pdf": "^3.3.7",
     "@file-viewer/renderer-presentation": "^3.3.7",
     "@hookform/resolvers": "^7.0.12",
+    "@spelling-creator/spellophone": "^0.2.1",
     "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^5.108.5",
     "framer-motion": "^15.0.1",
