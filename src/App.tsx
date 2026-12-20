@@ -1,3 +1,4 @@
+import { ReadAloud, TeluguIntro } from './components/ReadAloud'
 import ExperimentLab from './kids/ExperimentLab'
 import { StudentAccount, type Profile } from './components/StudentAccount'
 import { useContext, useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
@@ -1141,7 +1142,7 @@ function ResourceViewerPage({ client, language }: { client: SupabaseClient | nul
 
 function ProgressPage({ client, language }: { client: SupabaseClient; language: 'en' | 'te' }) {
   const te = language === 'te'
-  const [topics, setTopics] = useState<Array<{ id: string; title_en: string; title_te: string }>>([])
+  const [topics, setTopics] = useState<Array<{ id: string; title_en: string; title_te: string; description_en?: string; description_te?: string }>>([])
   const student = useContext(StudentId)
   const [progress, setProgress] = useState<Record<string, LocalTopicProgress>>({})
   const [error, setError] = useState('')
@@ -1150,12 +1151,12 @@ function ProgressPage({ client, language }: { client: SupabaseClient; language: 
     void (async () => {
       const topicsResult = await client
         .from('portal_topics')
-        .select('id,title_en,title_te')
+        .select('id,title_en,title_te,description_en,description_te')
         .eq('published', true)
         .order('title_en')
       if (!live) return
       if (topicsResult.error) setError(topicsResult.error.message)
-      else setTopics((topicsResult.data ?? []) as Array<{ id: string; title_en: string; title_te: string }>)
+      else setTopics((topicsResult.data ?? []) as Array<{ id: string; title_en: string; title_te: string; description_en?: string; description_te?: string }>)
       try {
         const state = await loadProgress(client, student)
         if (live) setProgress(state)
@@ -1232,8 +1233,10 @@ function ProgressPage({ client, language }: { client: SupabaseClient; language: 
           {te ? 'ప్రెజెంటేషన్ తెరవండి' : 'Open presentation'}
         </Link>
       </article>
+      {te && <TeluguIntro />}
       <div className="progress-topic-list">
         {topics.map((topic) => {
+          const name = te ? topic.title_te.replace(/^నమూనా:\s*/, '') : topic.title_en.replace(/^Sample:\s*/i, '')
           const row = progress[topic.id]
           const status = row?.completed
             ? te
@@ -1251,11 +1254,12 @@ function ProgressPage({ client, language }: { client: SupabaseClient; language: 
               <div>
                 <h2>
                   <BookOpen />
-                  {te ? topic.title_te.replace(/^నమూనా:\s*/, '') : topic.title_en.replace(/^Sample:\s*/i, '')}
+                  {name}
                 </h2>
                 <span className={'tr-pill ' + (row?.completed ? 'done' : row ? 'started' : 'new')}>
                   {status}
                 </span>
+                <ReadAloud course={topic.title_en} te={te} title={name} text={() => [name, status, te ? topic.description_te : topic.description_en].filter(Boolean).join('. ')} />
                 {row?.quiz_total && (
                   <p>
                     {te ? 'క్విజ్' : 'Last quiz'} · {row.quiz_score}/{row.quiz_total}
@@ -1440,6 +1444,22 @@ function TopicPage({ client, language }: { client: SupabaseClient; language: 'en
             <p className="eyebrow">{te ? 'దశలవారీ పాఠం' : 'Step-by-step tutorial'}</p>
             <h1>{title}</h1>
             <p>{te ? String(topic.description_te) : String(topic.description_en)}</p>
+            {te && (topicId === '6a3d9328-7d23-4f2c-8171-0a1127d31882' ||
+              /basic electronics|sensors.*controllers.*actuators/i.test(titleEn)) && <TeluguIntro />}
+            <ReadAloud course={titleEn} te={te} title={title} text={() => [
+              title, te ? descriptionTe : descriptionEn,
+              ...(te ? lesson?.goalsTe ?? [] : lesson?.goals ?? []),
+              ...(lesson?.sections.flatMap(section => [
+                te ? section.headingTe : section.heading,
+                te ? section.explanationTe : section.explanation,
+                ...(te ? section.pointsTe ?? [] : section.points ?? []),
+                section.formula,
+                ...(section.table ? (te ? section.table.rowsTe : section.table.rows).map(row => row.join(', ')) : []),
+                te ? section.exampleTe : section.example,
+                te ? section.activityTe : section.activity,
+                te ? section.safetyNoteTe : section.safetyNote,
+              ]) ?? []),
+            ].filter(Boolean).join('. ')} />
             {lesson?.estimatedMinutes && (
               <p className="lesson-meta">
                 {te

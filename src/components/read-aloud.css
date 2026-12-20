@@ -1,0 +1,23 @@
+.portal-main .tr-reader { margin-block: 10px; max-width: 100%; }
+.portal-main .tr-reader button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  width: auto; min-height: 44px; padding: 8px 14px; border: 1px solid #a8c7fa;
+  border-radius: 24px; background: #eff6ff; color: #16479d;
+  font: inherit; font-size: 14px; font-weight: 700; line-height: 1.45; cursor: pointer;
+}
+.portal-main .tr-reader button:hover, .portal-main .tr-reader button[data-playing=true] { background:#16479d; color:white; }
+.portal-main .tr-reader button:focus-visible { outline: 3px solid #0891b2; outline-offset: 3px; }
+.portal-main .tr-reader small { display:block; margin-top:6px; }
+.portal-main .tr-reader details { width: min(100%, 270px); margin-top: 6px; font-size: 14px; }
+.portal-main .tr-reader summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.portal-main .tr-reader label { display: block; margin-block: 6px; }
+.portal-main .tr-reader select { width: 100%; max-width: 100%; background: white; color: #173866; border: 1px solid #99b8db; border-radius: 10px; padding: 6px; min-height: 44px; font: inherit; }
+.portal-main .tr-intro-te {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px;
+  width: 100%; max-width: 640px; padding: 16px; margin: 16px 0;
+  background: #eff6ff; color: #123c77; border: 1px solid #bbd7fb;
+  border-radius: 16px; text-align: left; line-height: 1.7; box-sizing: border-box;
+}
+.portal-main .tr-intro-te audio { display: block; width: 100%; min-width: 0; }
+.portal-main .tr-intro-te summary { cursor: pointer; color: #124ea8; font-weight: 600; }
+.portal-main .tr-intro-te details p { color: #14335a; margin: 8px 0; }

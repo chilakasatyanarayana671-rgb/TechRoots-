@@ -1,3 +1,4 @@
+import { ReadAloud } from './ReadAloud'
 import { Logo } from './PortalDesign'
 import { useContext, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -239,6 +240,7 @@ export function StudentDashboard({
                 </span>
                 <h3>{topicTitle}</h3>
                 <p>{te ? topic.description_te : topic.description_en}</p>
+                <ReadAloud course={topic.title_en} te={te} title={topicTitle} text={() => [topicTitle, te ? topic.description_te : topic.description_en].filter(Boolean).join('. ')} />
                 <Link className="topic-card-action" to={`/topic/${topic.id}`}>
                   {completedTopic ? (te ? 'మళ్లీ చదవండి' : 'Review') : te ? 'ప్రారంభించండి' : 'Start topic'}
                 </Link>
