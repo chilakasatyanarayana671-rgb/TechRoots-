@@ -549,10 +549,9 @@ export default function App() {
           )}
         </nav>
         {!student && access !== 'admin' && (
-          <NavLink className="login-direct" to="/student-login" onClick={() => setOpen(false)}>
-            <UserRound size={17} />
-            <span>{t('Student login', 'విద్యార్థి లాగిన్')}</span>
-            <b>{t('Login', 'లాగిన్')}</b>
+          <NavLink className="login-direct" to="/student-login" aria-label={t('Student Login', 'విద్యార్థి లాగిన్')} onClick={() => setOpen(false)}>
+            <UserRound size={17} aria-hidden="true" />
+            <span>{t('Student Login', 'విద్యార్థి లాగిన్')}</span>
           </NavLink>
         )}
         <div className="portal-language-switch" aria-label={t('Language', 'భాష')}>
