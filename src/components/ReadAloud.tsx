@@ -1,7 +1,8 @@
+import { fullTelugu } from '../data/fullTelugu'
 import { narration } from '../data/teNarration'
 import { playTelugu } from './teluguVoice'
 import { useEffect, useRef, useState } from 'react'
-import { Mic, Square } from 'lucide-react'
+import { Mic, Square, Pause } from 'lucide-react'
 import './read-aloud.css'
 
 let stopCurrent: (() => void) | undefined
@@ -48,11 +49,12 @@ export function ReadAloud({ te, title, text, course }: { te: boolean; title: str
     : /embedded systems?/i.test(course) ? 'embedded'
     : /robotics|robot/i.test(course) ? 'robotics' : ''
   if (te && narration[slug]?.length) return <LessonPlayer key={slug} tracks={narration[slug]} />
-  return <SpeechReader te={te} title={title} text={text} />
+  return <SpeechReader te={te} title={title} text={te && fullTelugu[slug] ? () => fullTelugu[slug] : text} whole={!!(te && fullTelugu[slug])} />
 }
 
 function LessonPlayer({ tracks }: { tracks: {title:string;url:string}[] }) {
   const ref = useRef<HTMLAudioElement>(null)
+  const [playing, setPlaying] = useState(false)
   const [index, setIndex] = useState(0)
   const [error, setError] = useState('')
   const [pause] = useState(() => () => ref.current?.pause())
@@ -74,7 +76,21 @@ function LessonPlayer({ tracks }: { tracks: {title:string;url:string}[] }) {
     })
   }
   return <section className="tr-intro-te" lang="te" aria-label="తెలుగు పాఠం">
-    <strong>పాఠం వినండి · {index+1} / {tracks.length}</strong>
+    <div className="tr-reader">
+      <button type="button" data-playing={playing} onClick={()=>{
+        const el=ref.current
+        if (!el) return
+        if (!el.paused) return el.pause()
+        if (el.ended) return start(0)
+        setError('')
+        void el.play().catch(()=>setError('వినడానికి ప్లే నొక్కండి.'))
+      }}>
+        {playing ? <Pause size={22} aria-hidden="true"/> : <Mic size={22} aria-hidden="true"/>}
+        {playing ? 'విరామం' : 'పూర్తి పాఠం వినండి'}
+      </button>
+      {index > 0 && <button type="button" onClick={()=>start(0)}>మొదటి నుంచి</button>}
+    </div>
+    <strong aria-live="polite">పాఠం వినండి · {index+1} / {tracks.length}</strong>
     <select aria-label="విభాగాన్ని ఎంచుకోండి" style={{width:'100%',minWidth:0,color:'#14335a',background:'#fff',padding:10,borderRadius:8}}
       value={index} onChange={e=>start(Number(e.target.value))}>
       {tracks.map((t,n)=><option key={t.url} value={n}>{n+1}. {t.title}</option>)}
@@ -85,17 +101,18 @@ function LessonPlayer({ tracks }: { tracks: {title:string;url:string}[] }) {
         if (e.currentTarget.paused) return
         if (stopCurrent !== pause) stopCurrent?.()
         stopCurrent = pause
+        setPlaying(true)
         setError('')
       }}
-      onPause={()=>{ if (stopCurrent === pause) stopCurrent = undefined }}
-      onEnded={()=>{ if (index+1 < tracks.length) start(index+1) }}
-      onError={()=>setError('ఆడియో లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి.')}
+      onPause={()=>{ setPlaying(false); if (stopCurrent === pause) stopCurrent = undefined }}
+      onEnded={()=>{ setPlaying(false); if (index+1 < tracks.length) start(index+1) }}
+      onError={()=>{setPlaying(false); setError('ఆడియో లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి.')}}
     />
     {error && <span role="status">{error}</span>}
   </section>
 }
 
-function SpeechReader({ te, title, text }: { te: boolean; title: string; text: () => string }) {
+function SpeechReader({ te, title, text, whole }: { whole: boolean; te: boolean; title: string; text: () => string }) {
   const [speed, setSpeed] = useState(1)
   const [preferred, setPreferred] = useState('')
   const [options, setOptions] = useState<SpeechSynthesisVoice[]>([])
@@ -207,7 +224,7 @@ function SpeechReader({ te, title, text }: { te: boolean; title: string; text: (
     if (te && (!voice || !window.SpeechSynthesisUtterance)) backup()
     else next()
   }
-  const label = playing ? (te ? 'ఆపండి' : 'Stop') : (te ? 'వినండి' : 'Read aloud')
+  const label = playing ? (te ? 'ఆపండి' : 'Stop') : (whole ? 'పూర్తి పాఠం వినండి' : te ? 'వినండి' : 'Read aloud')
   const Icon = playing ? Square : Mic
   return <div className="tr-reader">
     <button type="button" onClick={toggle} aria-label={label + ' · ' + title} data-playing={playing}>
