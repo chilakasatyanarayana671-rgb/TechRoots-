@@ -521,6 +521,9 @@ export default function App() {
         </button>
         <nav id="tr-menu" className={open ? 'shown' : ''} onClick={() => setOpen(false)}>
           <NavLink to="/team">{t('Meet Our Team', 'మా బృందం')}</NavLink>
+          {access === 'admin' && (
+            <NavLink to="/admin/team">{t('Our Team Update', 'బృందం నవీకరణ')}</NavLink>
+          )}
           <NavLink to="/">{t('Home', 'హోమ్')}</NavLink>
           <NavLink to="/technology">{t('Technology Around Us', 'మన చుట్టూ ఉన్న సాంకేతికత')}</NavLink>
           <NavLink to="/progress">{t('My Progress', 'నా పురోగతి')}</NavLink>
@@ -722,6 +725,10 @@ export default function App() {
             <Route
               path="/admin/feedback"
               element={guard(<Admin client={client} initialTable="portal_student_feedback" />, true)}
+            />
+            <Route
+              path="/admin/team"
+              element={guard(<Admin key="admin-team" client={client} initialTable="team_members" />, true)}
             />
             <Route path="/admin/*" element={guard(<Admin client={client} />, true)} />
             <Route path="*" element={<Navigate to="/" replace />} />
@@ -1851,7 +1858,7 @@ function Records({
       const query = client.from(table).select('*')
       const r =
         table === 'team_members'
-          ? await query.order('display_order', { ascending: true })
+          ? await query.eq('publication_status', 'published').is('deleted_at', null).order('display_order', { ascending: true })
           : table === 'portal_schedule'
             ? await query.order('start_at', { ascending: true })
             : await query
@@ -2467,7 +2474,7 @@ function Admin({
           Manage
           <select value={table} onChange={(e) => setTable(e.target.value)}>
             {Object.keys(fields).map((k) => (
-              <option key={k}>{k}</option>
+              <option key={k} value={k}>{k === 'team_members' ? 'Our Team Update' : k}</option>
             ))}
           </select>
         </label>
