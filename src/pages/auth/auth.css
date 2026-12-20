@@ -1,0 +1,9 @@
+.auth-container{max-width:520px}
+.auth-card h2{margin:0 0 8px}
+.auth-card label{margin:16px 0}
+.auth-message{padding:10px 12px;border-radius:8px;background:#eff6ff;color:#1e40af;font-size:13px;line-height:1.5}
+.auth-links{display:flex;flex-direction:column;gap:12px;margin-top:18px;font-size:13px}
+.auth-links a{color:var(--blue);font-weight:700}
+.auth-text-button{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--blue);font-weight:700;cursor:pointer}
+.admin-auth-error{margin:16px 30px;padding:10px 12px;border-radius:8px;background:#fef2f2;color:#991b1b;font-size:13px}
+.admin-signout{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}

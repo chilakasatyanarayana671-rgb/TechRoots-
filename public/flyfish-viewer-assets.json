@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "@file-viewer/vite-plugin",
+  "rendererIds": [
+    "pdf",
+    "office-presentation-binary",
+    "office-presentation"
+  ],
+  "assets": [
+    {
+      "rendererId": "pdf",
+      "id": "pdf-worker",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\pdf\\pdf.worker.mjs",
+      "copied": true,
+      "sourcePackage": "pdfjs-dist",
+      "sourceVersion": "5.4.624"
+    },
+    {
+      "rendererId": "pdf",
+      "id": "pdf-cmaps",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\pdf\\cmaps",
+      "copied": true,
+      "sourcePackage": "pdfjs-dist",
+      "sourceVersion": "5.4.624"
+    },
+    {
+      "rendererId": "pdf",
+      "id": "pdf-wasm",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\pdf\\wasm",
+      "copied": true,
+      "sourcePackage": "pdfjs-dist",
+      "sourceVersion": "5.4.624"
+    },
+    {
+      "rendererId": "pdf",
+      "id": "pdf-standard-fonts",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\pdf\\standard_fonts",
+      "copied": true,
+      "sourcePackage": "pdfjs-dist",
+      "sourceVersion": "5.4.624"
+    },
+    {
+      "rendererId": "pdf",
+      "id": "pdf-cjk-font-fallback",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\pdf\\fonts",
+      "copied": true,
+      "required": true
+    },
+    {
+      "rendererId": "office-presentation",
+      "id": "pptx-worker",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\pptx\\pptx.worker.js",
+      "copied": true
+    },
+    {
+      "rendererId": "office-presentation-binary",
+      "id": "ppt-module",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\ppt\\dist\\pptjs.mjs",
+      "copied": true,
+      "sourcePackage": "@file-viewer/ppt",
+      "sourceVersion": "1.0.2"
+    },
+    {
+      "rendererId": "office-presentation-binary",
+      "id": "ppt-worker",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\ppt\\dist\\pptjs.worker.js",
+      "copied": true,
+      "sourcePackage": "@file-viewer/ppt",
+      "sourceVersion": "1.0.2"
+    },
+    {
+      "rendererId": "office-presentation-binary",
+      "id": "ppt-runtime-dist",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\ppt\\dist",
+      "copied": true,
+      "sourcePackage": "@file-viewer/ppt",
+      "sourceVersion": "1.0.2"
+    },
+    {
+      "rendererId": "office-presentation-binary",
+      "id": "ppt-runtime-manifest",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\ppt\\dist\\manifest.json",
+      "copied": true,
+      "sourcePackage": "@file-viewer/ppt",
+      "sourceVersion": "1.0.2"
+    },
+    {
+      "rendererId": "office-presentation-binary",
+      "id": "ppt-runtime-package",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\ppt\\package.json",
+      "copied": true,
+      "sourcePackage": "@file-viewer/ppt",
+      "sourceVersion": "1.0.2"
+    },
+    {
+      "rendererId": "office-presentation-binary",
+      "id": "ppt-runtime-license",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\ppt\\LICENSE",
+      "copied": true,
+      "sourcePackage": "@file-viewer/ppt",
+      "sourceVersion": "1.0.2"
+    },
+    {
+      "rendererId": "office-presentation-binary",
+      "id": "ppt-runtime-notice",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\ppt\\NOTICE.md",
+      "copied": true,
+      "sourcePackage": "@file-viewer/ppt",
+      "sourceVersion": "1.0.2"
+    },
+    {
+      "rendererId": "office-presentation-binary",
+      "id": "ppt-runtime-readme",
+      "to": "D:\\TechRoots_Redesigned\\TechRoots\\public\\vendor\\ppt\\README.md",
+      "copied": true,
+      "sourcePackage": "@file-viewer/ppt",
+      "sourceVersion": "1.0.2"
+    }
+  ]
+}

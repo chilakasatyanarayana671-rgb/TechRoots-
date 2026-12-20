@@ -1,0 +1,18 @@
+.admin-login-form{width:min(440px,100%);margin:45px auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+.admin-login-form h2,.lab-admin-form h2,.lab-admin-list h2{font-size:18px;margin:0 0 10px}
+.admin-login-form>p{font-size:13px;color:var(--muted);line-height:1.55}
+.admin-login-form label,.lab-admin-form label{display:flex;flex-direction:column;gap:6px;margin:14px 0;font-size:12px;font-weight:700;color:#475569}
+.admin-login-form input,.lab-admin-form input,.lab-admin-form textarea,.lab-admin-form select{border:1px solid #cbd5e1;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);font:inherit}
+.admin-error{color:#b91c1c;background:#fef2f2;padding:10px;border-radius:7px;font-size:12px}
+.lab-admin-grid{display:grid;grid-template-columns:minmax(280px,.75fr) minmax(0,1.25fr);gap:13px;margin-top:13px;align-items:start}
+.lab-admin-form,.lab-admin-list{border:1px solid var(--line);background:#fff;border-radius:10px;padding:18px}
+.lab-admin-form textarea{resize:vertical}
+.lab-admin-inline{display:grid;grid-template-columns:1fr 100px;gap:10px}
+.lab-admin-actions{display:flex;flex-wrap:wrap;gap:6px}
+.lab-admin-actions button:not(.button){border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 9px;font-size:11px;cursor:pointer}
+.lab-admin-list article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lab-admin-list article>div:first-child{min-width:0}
+.lab-admin-list article strong,.lab-admin-list article small{display:block}
+.lab-admin-list article strong{font-size:13px}.lab-admin-list article small{color:var(--muted);font-size:10px;margin-top:4px}
+@media(max-width:850px){.lab-admin-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.lab-admin-list article{align-items:flex-start;flex-direction:column}.lab-admin-inline{grid-template-columns:1fr 100px}}

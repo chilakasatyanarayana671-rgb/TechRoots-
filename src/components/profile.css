@@ -1,0 +1,218 @@
+.portal-main .sp {
+  max-width: 1000px;
+  margin: clamp(8px, 3vw, 36px) auto;
+  color: #102d55;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.sp .sp-top,
+.sp .sp-actions,
+.sp .sp-fields span,
+.sp.sp button,
+.sp.sp a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sp .sp-top {
+  justify-content: space-between;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.sp.sp h1,
+.sp.sp h2 {
+  font-weight: 800;
+  color: #102e59;
+  line-height: 1.3;
+  margin: 0;
+}
+.sp.sp h1 {
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+}
+.sp.sp h2 {
+  font-size: 1.35rem;
+}
+.sp .sp-grid {
+  display: grid;
+  grid-template-columns: minmax(235px, 0.84fr) minmax(0, 1.65fr);
+  gap: 22px;
+  align-items: start;
+}
+.sp.sp aside,
+.sp.sp form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 16px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px #143d7410;
+  border: 1px solid #dbe6f5;
+  overflow: hidden;
+}
+.sp.sp aside {
+  align-items: center;
+  text-align: center;
+  padding: 0 0 26px;
+  gap: 12px;
+}
+.sp.sp aside > *:not(.sp-band) {
+  max-width: 90%;
+}
+.sp .sp-band {
+  width: 100%;
+  height: 115px;
+  background:
+    radial-gradient(#ffffff30 1px, transparent 1.4px) 0 0/17px 17px,
+    linear-gradient(115deg, #103264, #185ecb 65%, #0989a9);
+}
+.sp .sp-avatar {
+  margin-top: -76px;
+  background: #e3efff;
+  border: 5px solid white;
+  box-shadow: 0 4px 16px #08265422;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #1859c6;
+  font-size: 36px;
+  font-weight: 800;
+}
+.sp .sp-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sp.sp p,
+.sp.sp small {
+  color: #516683;
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.sp.sp small {
+  font-size: 0.875rem;
+}
+.sp.sp button,
+.sp.sp a {
+  background: #1859d1;
+  color: white;
+  min-height: 46px;
+  padding: 11px 16px;
+  justify-content: center;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.sp.sp .sp-soft {
+  background: #eaf2ff;
+  color: #144fae;
+}
+.sp.sp .sp-remove {
+  background: white;
+  color: #a32740;
+  padding: 6px 10px;
+}
+.sp.sp :is(button, a):hover {
+  filter: brightness(0.94);
+}
+.sp.sp button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.sp.sp :focus-visible {
+  outline: 3px solid #119ec0;
+  outline-offset: 2px;
+}
+.sp.sp svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+.sp.sp form {
+  padding: clamp(18px, 3vw, 32px);
+  gap: 20px;
+}
+.sp .sp-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.sp .sp-fields > * {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.sp .sp-fields > :nth-child(-n + 3) {
+  grid-column: 1/-1;
+}
+.sp .sp-fields span {
+  font-size: 0.91rem;
+  color: #506886;
+  font-weight: 600;
+}
+.sp .sp-fields svg {
+  color: #1d60cc;
+}
+.sp .sp-fields strong {
+  font-size: 1.06rem;
+  color: #122f55;
+  font-weight: 700;
+}
+.sp .sp-fields :is(input, select) {
+  font: inherit;
+  font-size: 16px;
+  caret-color: #155adb;
+  min-width: 0;
+  width: 100%;
+  height: 48px;
+  color: #12355e;
+  background: #f7faff;
+  border: 1px solid #a7bddc;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.sp .sp-actions {
+  flex-wrap: wrap;
+  border-top: 1px solid #dae5f4;
+  padding-top: 20px;
+}
+.sp.sp p[role] {
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #076459;
+  background: #e6f9f3;
+}
+.sp.sp p[role="alert"] {
+  background: #fff1f2;
+  color: #9c243e;
+}
+@media (max-width: 735px) {
+  .sp .sp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .sp .sp-band {
+    height: 88px;
+  }
+  .sp .sp-avatar {
+    width: 110px;
+    height: 110px;
+    margin-top: -70px;
+  }
+  .sp .sp-actions > * {
+    flex: 1 1 165px;
+  }
+  .sp.sp .sp-top button {
+    font-size: 15px;
+    padding: 10px 12px;
+  }
+}

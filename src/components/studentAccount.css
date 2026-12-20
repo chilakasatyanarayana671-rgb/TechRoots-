@@ -1,0 +1,152 @@
+.tr-auth {
+  display: grid;
+  grid-template-columns: 0.93fr 1.07fr;
+  max-width: 1050px;
+  margin: 24px auto;
+  box-shadow: 0 24px 64px #102a561c;
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+}
+.tr-auth aside,
+.tr-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 60px);
+}
+.tr-auth aside {
+  background:
+    radial-gradient(#ffffff28 1px, transparent 1px) 0 0/20px 20px,
+    var(--header-gradient);
+  color: white;
+}
+.tr-auth aside strong {
+  font:
+    800 24px Jakarta,
+    sans-serif;
+}
+.portal-main .tr-auth aside h2 {
+  color: white;
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.25;
+}
+.tr-auth aside > svg {
+  color: #9bf3ee;
+}
+.tr-auth aside p {
+  font-size: 18px;
+  color: #edf7ff;
+}
+.tr-panel {
+  font-size: 15px;
+  align-items: stretch;
+  text-align: center;
+}
+.tr-panel h1,
+.tr-panel form {
+  text-align: left;
+}
+.portal-main .tr-auth form {
+  gap: 18px;
+}
+.tr-panel label span {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.tr-panel label span > svg {
+  position: absolute;
+  left: 14px;
+  width: 19px;
+  color: #54729c;
+}
+.portal-main .tr-panel input:not([type='checkbox']),
+.portal-main .tr-panel select {
+  height: 52px;
+  border: 1px solid #c5d5ec;
+  font-weight: 400;
+  font-size: 16px;
+  border-radius: 12px;
+}
+.portal-main .tr-panel label span input {
+  padding-inline: 44px 50px;
+}
+.portal-main .tr-panel button {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  min-height: 52px;
+}
+.portal-main .tr-panel button.tr-eye {
+  position: absolute;
+  right: 2px;
+  min-height: 44px;
+  background: none;
+  color: #17499a;
+}
+.tr-pair,
+.portal-main .tr-pair label:has([type='checkbox']) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+.portal-main .tr-pair label:not(:has([type='checkbox'])) {
+  flex: 1;
+}
+.portal-main .tr-pair input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+.tr-panel a {
+  font-weight: 700;
+}
+.tr-guest {
+  padding: 11px;
+  border: 1px solid #bbd4fd;
+  border-radius: 12px;
+}
+.portal-main .tr-profile {
+  max-width: 640px;
+  margin: auto;
+  display: grid;
+  gap: 18px;
+}
+#tr-menu a[href='/student-login'],
+#tr-menu a[href='/profile'] {
+  background: #ffffff20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 185px;
+  overflow: hidden;
+}
+@media (max-width: 800px) {
+  .tr-auth {
+    grid-template-columns: 1fr;
+    margin: 0 auto;
+    max-width: 550px;
+  }
+  .tr-auth aside {
+    gap: 10px;
+  }
+  .tr-auth aside > svg,
+  .tr-auth aside p {
+    display: none;
+  }
+  .tr-auth aside .brand-logo {
+    width: 46px !important;
+    height: 46px !important;
+  }
+  .portal-main .tr-auth aside h2 {
+    font-size: 24px;
+  }
+  .tr-panel {
+    padding: 22px 18px;
+  }
+}
