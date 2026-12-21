@@ -1,3 +1,4 @@
+import AdminProgress, { AdminSearch } from './components/AdminProgress'
 import { ReadAloud, TeluguIntro } from './components/ReadAloud'
 import ExperimentLab from './kids/ExperimentLab'
 import { StudentAccount, type Profile } from './components/StudentAccount'
@@ -2152,6 +2153,14 @@ function Admin({
     [rows, setRows] = useState<Row[]>([]),
     [msg, setMsg] = useState(''),
     [saving, setSaving] = useState(false)
+  const activeTable = useRef(table)
+  const [filter,setFilter] = useState('')
+  const searchable = table === 'portal_students' || table === 'portal_schools'
+  const visibleRows = !searchable || !filter ? rows : rows.filter(row => {
+    const school = row.portal_schools as unknown as {name?:string} | {name?:string}[] | null
+    const name = Array.isArray(school) ? school[0]?.name : school?.name
+    return [row.name,row.student_name,row.email,name].some(v=>String(v ?? '').toLowerCase().includes(filter.toLowerCase()))
+  })
   const fields: Record<string, string[]> = {
     portal_schools: ['name', 'status'],
     portal_students: ['status'],
@@ -2175,6 +2184,22 @@ function Admin({
       setMsg(message)
       return message
     }
+    if (table === 'progress') return null
+    if (searchable) {
+      const all: Row[] = []
+      const key = table === 'portal_students' ? 'user_id' : 'id'
+      while (true) {
+        const {data,error,count} = await client.from(table)
+          .select(table === 'portal_students' ? '*, portal_schools(name,status)' : '*', {count:'exact'})
+          .order(key).range(all.length,all.length+499)
+        if (error) { setMsg(error.message); return error.message }
+        if (!data?.length) break
+        all.push(...data as unknown as Row[])
+        if (count != null && all.length >= count) break
+      }
+      if (activeTable.current === table) setRows(all)
+      return null
+    }
     const query = client
       .from(table)
       .select(table === 'portal_students' ? '*, portal_schools(name,status)' : '*')
@@ -2182,6 +2207,7 @@ function Admin({
       table === 'portal_student_feedback'
         ? await query.order('created_at', { ascending: false })
         : await query
+    if (activeTable.current !== table) return null
     setRows((r.data ?? []) as unknown as Row[])
     if (r.error) {
       const message = `Could not load ${table}: ${r.error.message}`
@@ -2491,13 +2517,15 @@ function Admin({
       <div className="admin-management-toolbar">
         <label>
           Manage
-          <select value={table} onChange={(e) => setTable(e.target.value)}>
+          <select value={table} onChange={(e) => {activeTable.current=e.target.value; setRows([]); setFilter(''); setTable(e.target.value)}}>
+            <option value="progress">Student Progress</option>
             {Object.keys(fields).map((k) => (
               <option key={k} value={k}>{k === 'team_members' ? 'Our Team Update' : k}</option>
             ))}
           </select>
         </label>
-        <button
+        {table !== 'progress' && <button type="button" onClick={()=>{activeTable.current='progress';setRows([]);setFilter('');setTable('progress')}}>Student Progress</button>}
+        {table !== 'progress' && <button
           type="button"
           onClick={() => {
             setMsg('Refreshing…')
@@ -2505,8 +2533,13 @@ function Admin({
           }}
         >
           Refresh list
-        </button>
+        </button>}
       </div>
+      {table === 'progress' && <AdminProgress client={client}/>}
+      {searchable && <>
+        <AdminSearch key={table} label={table === 'portal_students' ? 'Student name, email or school name' : 'School name'} onSearch={setFilter}/>
+        {filter && <p role="status">{visibleRows.length ? visibleRows.length+' matches' : 'No matches found.'}</p>}
+      </>}
       <p
         className={/failed|could not|unavailable/i.test(msg) ? 'portal-error' : 'portal-status'}
         role="status"
@@ -2514,7 +2547,7 @@ function Admin({
       >
         {msg}
       </p>
-      {table !== 'portal_students' && table !== 'portal_student_feedback' && editor()}
+      {table !== 'progress' && table !== 'portal_students' && table !== 'portal_student_feedback' && editor()}
       {(table === 'portal_students' || table === 'portal_schools') && rows.length === 0 && (
         <p className="portal-card">
           {table === 'portal_students'
@@ -2525,7 +2558,7 @@ function Admin({
       {table === 'portal_student_feedback' && rows.length === 0 && (
         <p className="portal-card">No feedback has been submitted yet.</p>
       )}
-      {rows.map((r) =>
+      {visibleRows.map((r) =>
         table === 'portal_student_feedback' ? (
           <article className="portal-card" key={String(r.id)}>
             <p className="eyebrow">{String(r.category ?? 'Feedback').replaceAll('_', ' ')}</p>
