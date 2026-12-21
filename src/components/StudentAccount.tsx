@@ -290,10 +290,19 @@ export function StudentAccount({
                     type="email"
                     name="email"
                     autoComplete="username"
-                    placeholder="name@example.com"
+                    placeholder={forgot ? 'name@example.com' : 'school.name.rollno@gmail.com'}
+                    aria-describedby={forgot ? undefined : 'student-email-help'}
                     required
                   />
                 </span>
+                {!forgot && (
+                  <small id="student-email-help" style={{fontSize: '0.85rem', fontWeight: 400, lineHeight: 1.5, overflowWrap: 'anywhere'}}>
+                    {t(
+                      'Use your existing email address. Example: school.name.123@gmail.com',
+                      'మీరు వాడుతున్న ఇమెయిల్ చిరునామా ఇవ్వండి. ఉదాహరణ: school.name.123@gmail.com',
+                    )}
+                  </small>
+                )}
               </label>
             )}
             {!forgot && (
